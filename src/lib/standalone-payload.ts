@@ -23,7 +23,7 @@ export function configureStandalone(config: Omit<Config, 'db' | 'secret'>) {
     ...config,
     serverURL: siteURL(),
     secret,
-    editor: lexicalEditor(),
+    editor: lexicalEditor(), 
     db: postgresAdapter({
       pool: { connectionString: database, max: 5 },
       idType: 'uuid',
