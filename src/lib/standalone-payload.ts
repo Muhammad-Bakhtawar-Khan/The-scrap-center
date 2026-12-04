@@ -13,11 +13,7 @@ export function configureStandalone(config: Omit<Config, 'db' | 'secret'>) {
     )
   }
 
-  const { S3_BUCKET, S3_REGION, S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY } = process.env
-  
-  if ((process.env.VERCEL || process.env.NETLIFY || S3_BUCKET) && (!S3_BUCKET || !S3_REGION)) {
-    throw new Error('Hosted Payload uploads require S3_BUCKET and S3_REGION. Use a private bucket.')
-  }
+ 
 
   return buildConfig({
     ...config,
