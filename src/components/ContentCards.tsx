@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from './Icon'
 import { hrefFor } from '@/lib/site-content'
-import type { Content } from '@/lib/content-types'
+import type { Content } from '@/payload-types'
 
 export function ContentCards({ pages, compact = false }: { pages: Content[]; compact?: boolean }) {
   return (

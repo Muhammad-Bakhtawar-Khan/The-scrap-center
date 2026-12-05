@@ -1,4 +1,4 @@
-import type { Content } from '@/lib/content-types'
+import type { Content } from '@/payload-types'
 
 // Default link policy only; CMS-curated relationships always take precedence.
 const topicClusters = [
@@ -41,6 +41,10 @@ const topicClusters = [
 ]
 
 export function relatedContentFor(page: Content, pages: Content[]): Content[] {
+  const custom = (page.related ?? []).flatMap((item) =>
+    typeof item === 'object' && item._status === 'published' ? [item] : [],
+  )
+  if (custom.length) return custom
   const slugs = [...new Set(topicClusters.filter((group) => group.includes(page.slug)).flat())]
   const clustered = slugs
     .filter((slug) => slug !== page.slug)

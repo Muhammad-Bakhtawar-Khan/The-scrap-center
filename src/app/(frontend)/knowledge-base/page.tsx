@@ -86,7 +86,11 @@ export default async function KnowledgeBasePage() {
       </section>
       <section className="mx-auto max-w-[1360px] px-5 py-12 sm:px-10">
         {items.length ? (
-          <KnowledgeExplorer items={items} categories={categories} />
+          <KnowledgeExplorer
+            initialItems={items.slice(0, 24)}
+            categories={categories}
+            initialTotal={items.length}
+          />
         ) : (
           <div className="rounded-xl border border-[#34492a] bg-[#121d10] p-8">
             <h2 className="text-2xl font-medium">The knowledge library is being prepared.</h2>

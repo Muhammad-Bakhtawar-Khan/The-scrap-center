@@ -1,4 +1,4 @@
-import { getContent, hrefFor, siteURL } from './site-content'
+import { getContent, getKnowledgeQuestions, hrefFor, siteURL } from './site-content'
 import {
   developerPath,
   developerPortrait,
@@ -20,15 +20,15 @@ const esc = (v: string) =>
 export async function serveFeed(feed: string) {
   const pages = await getContent()
   const developerSlug = developerPath.slice(1)
-  const publicPages = pages.filter((page) => hrefFor(page.slug) !== developerPath)
-  const collision = publicPages.find(({ slug }) => {
+  const cmsPages = pages.filter((page) => hrefFor(page.slug) !== developerPath)
+  const collision = cmsPages.find(({ slug }) => {
     const url = hrefFor(slug)
     return url === scrapGuideRoot || url.startsWith(`${scrapGuideRoot}/`)
   })
   if (collision)
     throw new Error(`Legacy content overlaps the reserved guide namespace: ${collision.slug}`)
   const entries = [
-    ...publicPages.map((p) => ({
+    ...cmsPages.map((p) => ({
       id: p.id,
       title: p.title,
       url: hrefFor(p.slug),
@@ -51,6 +51,23 @@ export async function serveFeed(feed: string) {
       lastmod: '',
     },
   ]
+  if (!cmsPages.some((p) => p.slug === 'knowledge-base')) {
+    const knowledge = await getKnowledgeQuestions()
+    entries.push({
+      id: 'knowledge-base',
+      title: 'Scrap selling knowledge base',
+      url: '/knowledge-base',
+      category: 'faq',
+      parent: null,
+      indexable: isPublicIndexable('knowledge-base'),
+      indexEligible: isIndexEligible('knowledge-base'),
+      sitemapImage: null,
+      lastmod: knowledge.reduce(
+        (latest, item) => (item.updatedAt > latest ? item.updatedAt : latest),
+        '',
+      ),
+    })
+  }
   entries.push(...scrapGuideRegistry())
   const indexable = entries.filter((entry) => entry.indexable)
   const origin = siteURL()

@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 
 export default {
-  ignorePatterns: ['tsconfig.json'],
+  ignorePatterns: ['**/payload-types.ts', 'tsconfig.json'],
   printWidth: 100,
   semi: false,
   singleQuote: true,

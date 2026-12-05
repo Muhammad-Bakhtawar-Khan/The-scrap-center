@@ -24,7 +24,6 @@ import { scrapGuidesFor, scrapGuideRoot, scrapGuideTopics } from '@/lib/scrap-gu
 
 type Props = { params: Promise<{ slug: string[] }> }
 export const dynamic = 'force-static'
-export const dynamicParams = false
 
 export async function generateStaticParams() {
   return (await getContent())
@@ -186,19 +185,21 @@ export default async function ContentPage({ params }: Props) {
               {(commercial || slug === 'contact') && (
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
-                    href={contact.quote}
+                    href={contact.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 rounded-md bg-[#c2f25b] px-5 py-3.5 text-[11px] font-bold text-[#1b2c0e]"
                   >
                     <Icon name="chat" className="size-4" />
-                    Request a quote
+                    WhatsApp for a quote
                     <Icon name="northeast" className="ml-2 size-3" />
                   </a>
                   <a
-                    href={contact.details}
+                    href={contact.phone}
                     className="inline-flex items-center gap-2 rounded-md border border-[#4c6636] px-4 py-3.5 text-[11px] text-[#c0d6aa]"
                   >
                     <Icon name="phone" className="size-3.5" />
-                    Contact details
+                    {contact.display}
                   </a>
                 </div>
               )}
@@ -232,7 +233,7 @@ export default async function ContentPage({ params }: Props) {
         <div className="min-w-0">
           {slug === 'scrap-rates' && (
             <div className="mb-12">
-              <RatesTable rates={rates} />
+              <RatesTable rates={rates} whatsapp={contact.whatsapp} />
             </div>
           )}
           {slug === 'images' && (
@@ -281,16 +282,21 @@ export default async function ContentPage({ params }: Props) {
                   </h2>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-[#93ab80]">
                     No approved customer reviews are published yet. We do not invent names, ratings,
-                    quotations or Google review claims. This frontend demo does not collect
-                    feedback.
+                    quotations or Google review claims. If you’ve dealt with the team, share your
+                    experience and let us know whether we may publish it.
                   </p>
                   <a
-                    href={contact.quote}
+                    href={
+                      contactFor(
+                        business,
+                        'I would like to share feedback about my experience with Farooq & Sons Scrap Center.',
+                      ).whatsapp
+                    }
                     className="mt-6 inline-flex items-center gap-3 text-xs font-semibold text-[#c2f25b]"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Go to the enquiry form
+                    Share your feedback
                     <Icon name="northeast" className="size-4" />
                   </a>
                 </div>
@@ -347,8 +353,10 @@ export default async function ContentPage({ params }: Props) {
           <div className={slug === 'sitemap' ? 'mt-10 space-y-10' : 'space-y-10'}>
             {slug === 'privacy' && (
               <p className="rounded-lg border border-[#394e2e] bg-[#172314] p-4 text-sm leading-7 text-[#c8d6bd]">
-                <strong>Current enquiry process:</strong> The demo form checks your details on your
-                device. It does not accept file uploads.
+                <strong>Current enquiry process:</strong> The website prepares your message on your
+                device and opens WhatsApp. It does not save new submissions or receive photo
+                uploads. Attach your photographs in the chat if needed. The notes below also cover
+                enquiries made through the previous website form.
               </p>
             )}
             {(page.sections ?? []).map((section) => (
@@ -408,11 +416,11 @@ export default async function ContentPage({ params }: Props) {
               <p className="mt-2 text-xs leading-7 text-[#9fb48d]">{business?.hours}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
-                  href={contact.details}
+                  href={contact.phone}
                   className="inline-flex items-center gap-2 text-xs font-semibold text-[#c2f25b]"
                 >
                   <Icon name="phone" className="size-4" />
-                  Contact details
+                  {contact.display}
                 </a>
                 <a
                   href={contact.directions}
@@ -424,6 +432,23 @@ export default async function ContentPage({ params }: Props) {
                   <Icon name="northeast" className="size-3.5" />
                 </a>
               </div>
+              {business?.ownerConfirmed && business.address && (
+                <div className="mt-6 overflow-hidden rounded-lg border border-[#35482b]">
+                  <iframe
+                    title="Map search for Farooq & Sons Scrap Center, Garden East, Karachi"
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(`${business.name}, ${business.address}`)}&output=embed`}
+                    width="100%"
+                    height="250"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="border-0"
+                  />
+                  <p className="bg-[#101a0c] p-3 text-[9px] leading-5 text-[#819a6c]">
+                    Map searches the supplied business address. Call to confirm the approach and
+                    visit arrangements; no independent GPS pin verification is claimed.
+                  </p>
+                </div>
+              )}
             </section>
           )}
           {commercial && (
@@ -523,8 +548,17 @@ export default async function ContentPage({ params }: Props) {
         </div>
         {slug === 'contact' ? (
           <div>
-            <QuoteForm />
+            <QuoteForm whatsapp={contact.whatsapp} />
             <p className="mt-4 text-[10px] leading-6 text-[#789365]">
+              Prefer WhatsApp?{' '}
+              <a
+                href={contact.whatsapp}
+                className="text-[#b4d293] underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send your photos directly.
+              </a>{' '}
               This form is not a booking confirmation.
             </p>
           </div>
@@ -538,18 +572,20 @@ export default async function ContentPage({ params }: Props) {
                   Photos, an approximate quantity and your location help us discuss an estimate.
                 </p>
                 <a
-                  href={contact.quote}
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-5 flex items-center justify-between rounded bg-[#c2f25b] px-4 py-3 text-[11px] font-bold text-[#20350d]"
                 >
-                  Send an enquiry
+                  WhatsApp the team
                   <Icon name="northeast" className="size-4" />
                 </a>
                 <a
-                  href={contact.details}
+                  href={contact.phone}
                   className="mt-4 flex items-center justify-center gap-2 text-xs text-[#b7d39e]"
                 >
                   <Icon name="phone" className="size-3.5" />
-                  Contact details
+                  {contact.display}
                 </a>
               </div>
               <div className="rounded-xl border border-[#2e4322] p-6">
@@ -611,11 +647,13 @@ export default async function ContentPage({ params }: Props) {
             </div>
             <div className="flex shrink-0 flex-col gap-3">
               <a
-                href={contact.quote}
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 rounded bg-[#c2f25b] px-5 py-3.5 text-xs font-bold text-[#20340e]"
               >
                 <Icon name="chat" className="size-4" />
-                Request a quote
+                WhatsApp for scrap rates
               </a>
               <Link href="/contact#quote" className="text-center text-[10px] text-[#b4d399]">
                 Or request a pickup enquiry

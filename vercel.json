@@ -1,6 +1,5 @@
 {
-  "framework": null,
-  "buildCommand": "pnpm build",
-  "outputDirectory": "out",
-  "trailingSlash": true
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build"
 }

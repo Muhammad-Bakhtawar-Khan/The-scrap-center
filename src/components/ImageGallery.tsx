@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { Icon } from './Icon'
-import type { Gallery } from '@/lib/content-types'
+import type { Gallery } from '@/payload-types'
 
 export function ImageGallery({ images }: { images: Gallery[] }) {
   const [category, setCategory] = useState('all')
@@ -32,6 +32,10 @@ export function ImageGallery({ images }: { images: Gallery[] }) {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => {
           const image = typeof item.image === 'object' ? item.image : null
+          const sourceUnavailable = item.sourceURL?.startsWith(
+            'https://scrapcenter.netlify.app/assets/',
+          )
+          const artworkLabel = sourceUnavailable ? 'Open preserved artwork' : 'Original artwork'
           return (
             image?.url && (
               <figure
@@ -60,8 +64,21 @@ export function ImageGallery({ images }: { images: Gallery[] }) {
                   <h3 className="text-sm font-semibold">{item.title}</h3>
                   <p className="mt-2 text-[10px] leading-5 text-[#8fa080]">{item.caption}</p>
                   <span className="mt-3 block text-[8px] uppercase tracking-[1.4px] text-[#6e885b]">
-                    Demo illustration
+                    {item.imageKind === 'business-photograph'
+                      ? 'Business photograph'
+                      : 'Promotional illustration'}
                   </span>
+                  {item.sourceURL && /^https?:\/\//.test(item.sourceURL) && (
+                    <a
+                      href={sourceUnavailable ? image.url : item.sourceURL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-[10px] text-[#8fa080] underline underline-offset-4"
+                      aria-label={`${artworkLabel}: ${item.title}`}
+                    >
+                      {artworkLabel}
+                    </a>
+                  )}
                 </figcaption>
               </figure>
             )

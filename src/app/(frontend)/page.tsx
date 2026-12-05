@@ -15,7 +15,7 @@ export async function generateMetadata() {
     home?.meta?.title || 'Farooq & Sons Scrap Center | Scrap Buying & Collection, Karachi'
   const description =
     home?.meta?.description ||
-    'Sell appliances, metals, office equipment and industrial scrap in Karachi. Browse the Farooq & Sons frontend demo.'
+    'Sell appliances, metals, office equipment and industrial scrap in Karachi. Call or WhatsApp Farooq & Sons on 0306-2664430.'
   return {
     title,
     description,
@@ -91,19 +91,21 @@ export default async function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={contact.quote}
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-md bg-[#c2f25b] px-5 py-3.5 text-[12px] font-bold text-[#19260f] transition hover:bg-[#d0ff73]"
               >
                 <Icon name="chat" className="size-4" />
-                Try a quote
+                WhatsApp Now
                 <Icon name="northeast" className="ml-3 size-3.5" />
               </a>
               <a
-                href={contact.details}
+                href={contact.phone}
                 className="inline-flex items-center gap-3 rounded-md border border-[#3b4932] px-5 py-3.5 text-[12px] font-semibold text-[#d4dfc9] hover:bg-[#1a2616]"
               >
                 <Icon name="phone" className="size-4 text-[#c2f25b]" />
-                Contact details
+                Call Now
               </a>
             </div>
             <Link
@@ -111,7 +113,7 @@ export default async function HomePage() {
               className="mt-5 inline-flex items-center gap-2 border-b border-[#4a5f35] pb-1 text-[11px] text-[#a9bc96]"
             >
               <Icon name="camera" className="size-3.5" />
-              Try a scrap price enquiry
+              Send photos for a scrap price estimate
               <Icon name="arrow" className="ml-2 size-3.5" />
             </Link>
             <div className="mt-8 flex flex-wrap items-center gap-5 text-[9px] text-[#7f9371]">
@@ -259,10 +261,12 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <a
-                  href={contact.quote}
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-3 text-[10px] text-[#bad79c]"
                 >
-                  Try a rate enquiry
+                  Ask for today’s rate
                   <Icon name="arrow" className="size-3.5" />
                 </a>
               </div>
@@ -270,7 +274,7 @@ export default async function HomePage() {
             {!rates.length && (
               <div className="p-8 text-sm text-[#a7bc94]">
                 Rates are confirmed for the actual material.{' '}
-                <a className="underline" href={contact.quote}>
+                <a className="underline" href={contact.whatsapp}>
                   Ask the Farooq team.
                 </a>
               </div>
@@ -309,7 +313,7 @@ export default async function HomePage() {
               [
                 '01',
                 'chat',
-                'Start an enquiry',
+                'Call or WhatsApp',
                 'Say hello. Tell us what you’re looking to sell and ask any initial questions.',
               ],
               [
@@ -371,8 +375,8 @@ export default async function HomePage() {
                 ],
                 [
                   'shield',
-                  'No public uploads',
-                  'Share only the details staff need to respond. The public form does not accept photographs.',
+                  'Send photographs in your chat',
+                  'Attach pictures in WhatsApp after the enquiry opens. Do not include personal documents or private details in the photos.',
                 ],
                 [
                   'clock',
@@ -390,13 +394,13 @@ export default async function HomePage() {
               ))}
             </div>
             <p className="mt-8 text-xs text-[#9eb98a]">
-              Looking for the contact page?{' '}
-              <a className="ml-1 font-semibold text-[#c2f25b]" href={contact.details}>
-                Contact details
+              Prefer to talk?{' '}
+              <a className="ml-1 font-semibold text-[#c2f25b]" href={contact.phone}>
+                {contact.display}
               </a>
             </p>
           </div>
-          <QuoteForm />
+          <QuoteForm whatsapp={contact.whatsapp} />
         </div>
       </section>
       <section className="border-y border-[#2b3b23] bg-[#111b0e]">
@@ -425,7 +429,9 @@ export default async function HomePage() {
             ].map((area) => (
               <a
                 key={area}
-                href={`/contact/?area=${encodeURIComponent(area)}#quote`}
+                href={`${contact.whatsapp.split('?')[0]}?text=${encodeURIComponent(`I have scrap in ${area}, Karachi. Can you check pickup availability?`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-full border border-[#35482b] px-4 py-2.5 text-[10px] text-[#a4bb91] transition hover:border-[#a4ce6d] hover:text-[#c2f25b]"
               >
                 <Icon name="pin" className="size-3" />
@@ -514,11 +520,13 @@ export default async function HomePage() {
             </p>
           </div>
           <a
-            href={contact.quote}
+            href={contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex w-fit shrink-0 items-center gap-3 rounded-md bg-[#192a10] px-6 py-4 text-xs font-semibold text-[#d8f1c0]"
           >
             <Icon name="chat" className="size-4" />
-            Request a quote
+            WhatsApp for a quote
             <Icon name="northeast" className="ml-3 size-4" />
           </a>
         </div>

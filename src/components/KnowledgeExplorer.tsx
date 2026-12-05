@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Icon } from './Icon'
 
@@ -15,26 +15,52 @@ export type KnowledgeItem = {
 }
 
 export function KnowledgeExplorer({
-  items,
+  initialItems,
   categories,
+  initialTotal,
 }: {
-  items: KnowledgeItem[]
+  initialItems: KnowledgeItem[]
   categories: string[]
+  initialTotal: number
 }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [page, setPage] = useState(1)
-  const search = query.trim().toLowerCase()
-  const filtered = items.filter(
-    (item) =>
-      (category === 'all' || item.category === category) &&
-      `${item.question} ${item.answer} ${item.subcategory ?? ''} ${item.spokenVariant ?? ''}`
-        .toLowerCase()
-        .includes(search),
-  )
-  const total = filtered.length
-  const pageCount = Math.max(1, Math.ceil(total / 24))
-  const visible = filtered.slice((page - 1) * 24, page * 24)
+  const [visible, setVisible] = useState(initialItems)
+  const [total, setTotal] = useState(initialTotal)
+  const [pageCount, setPageCount] = useState(Math.max(1, Math.ceil(initialTotal / 24)))
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setLoading(true)
+      try {
+        const params = new URLSearchParams({ q: query, category, page: String(page) })
+        const response = await fetch(`/knowledge-base/search?${params}`, {
+          signal: controller.signal,
+        })
+        if (!response.ok) return
+        const result = (await response.json()) as {
+          items: KnowledgeItem[]
+          total: number
+          page: number
+          pageCount: number
+        }
+        setVisible(result.items)
+        setTotal(result.total)
+        setPage(result.page)
+        setPageCount(result.pageCount)
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }, 180)
+
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [category, page, query])
 
   return (
     <div data-knowledge-explorer>
@@ -81,6 +107,7 @@ export function KnowledgeExplorer({
         </p>
         <p data-knowledge-position>
           Page {page} of {pageCount}
+          {loading ? ' · Updating…' : ''}
         </p>
       </div>
       <div data-knowledge-list className="mt-5 space-y-3">
@@ -140,7 +167,7 @@ export function KnowledgeExplorer({
         >
           <button
             type="button"
-            disabled={page === 1}
+            disabled={page === 1 || loading}
             onClick={() => setPage((value) => Math.max(1, value - 1))}
             className="rounded-md border border-[#425a33] px-4 py-2.5 text-xs text-[#c4d4b6] disabled:opacity-40"
           >
@@ -151,7 +178,7 @@ export function KnowledgeExplorer({
           </span>
           <button
             type="button"
-            disabled={page === pageCount}
+            disabled={page === pageCount || loading}
             onClick={() => setPage((value) => Math.min(pageCount, value + 1))}
             className="rounded-md border border-[#425a33] px-4 py-2.5 text-xs text-[#c4d4b6] disabled:opacity-40"
           >

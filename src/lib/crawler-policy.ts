@@ -9,6 +9,6 @@ export const crawlerPolicy = {
   ],
   // Conservative initial training policy; the publisher can opt in independently.
   trainingBlocked: ['GPTBot', 'ClaudeBot', 'Google-Extended'],
-  // Exclude the machine-readable search index from crawl discovery.
-  excludedSpaces: ['/published-registry.json', '/*?*'],
+  // Crawl control, not access control. Private records are protected by Payload access.
+  excludedSpaces: ['/admin', '/api/', '/knowledge-base/search', '/published-registry.json', '/*?*'],
 }
