@@ -76,7 +76,7 @@ export async function Header() {
             </span>
           </span>
           <Link href="/contact#quote" className="flex items-center gap-2 text-[#c2f25b]">
-            Send photos for an estimate
+            Try a demo estimate
             <Icon name="arrow" className="size-3" />
           </Link>
         </div>
@@ -99,22 +99,20 @@ export async function Header() {
             <div className="hidden xl:block">
               <SiteSearch />
             </div>
-            {business?.ownerConfirmed && (
+            {business?.address && (
               <a
-                href={contact.phone}
+                href={contact.details}
                 className="hidden items-center gap-2 text-[12px] font-semibold text-[#e6ece0] xl:flex"
               >
                 <Icon name="phone" className="size-4 text-[#c2f25b]" />
-                {contact.display}
+                Contact details
               </a>
             )}
             <a
-              href={contact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={contact.quote}
               className="hidden items-center gap-2 rounded-md bg-[#c2f25b] px-4 py-3 text-[11px] font-bold text-[#172310] transition hover:bg-[#d4ff7c] sm:flex"
             >
-              <Icon name="chat" className="size-4" /> WhatsApp Now{' '}
+              <Icon name="chat" className="size-4" /> Try a quote{' '}
               <Icon name="northeast" className="ml-2 size-3.5" />
             </a>
             <MobileNav links={navigation} />
@@ -170,13 +168,13 @@ export async function Footer() {
             </p>
             <p className="mt-2 text-[11px] leading-6 text-[#8e9b85]">{business?.address}</p>
             <p className="mt-3 text-[11px] leading-6 text-[#8e9b85]">{business?.hours}</p>
-            {business?.ownerConfirmed && (
+            {business?.address && (
               <a
-                href={contact.phone}
+                href={contact.details}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#c2f25b]"
               >
                 <Icon name="phone" className="size-4" />
-                {contact.display}
+                Contact details
               </a>
             )}
             <a
@@ -221,33 +219,29 @@ export async function Footer() {
           </div>
         </div>
       </footer>
-      {business?.ownerConfirmed && (
-        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#c2f25b]/20 bg-[#101910]/95 p-2 pb-[max(8px,env(safe-area-inset-bottom))] text-[11px] font-semibold backdrop-blur md:hidden">
-          <a
-            href={contact.phone}
-            className="flex items-center justify-center gap-2 py-3 text-[#eef3e8]"
-          >
-            <Icon name="phone" className="size-4" />
-            Call now
-          </a>
-          <Link
-            href="/contact#quote"
-            className="flex items-center justify-center gap-2 py-3 text-[#eef3e8]"
-          >
-            <Icon name="camera" className="size-4" />
-            Get a quote
-          </Link>
-          <a
-            href={contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded bg-[#c2f25b] py-3 text-[#14220c]"
-          >
-            <Icon name="chat" className="size-4" />
-            WhatsApp
-          </a>
-        </div>
-      )}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#c2f25b]/20 bg-[#101910]/95 p-2 pb-[max(8px,env(safe-area-inset-bottom))] text-[11px] font-semibold backdrop-blur md:hidden">
+        <a
+          href={contact.details}
+          className="flex items-center justify-center gap-2 py-3 text-[#eef3e8]"
+        >
+          <Icon name="phone" className="size-4" />
+          Contact
+        </a>
+        <Link
+          href="/contact#quote"
+          className="flex items-center justify-center gap-2 py-3 text-[#eef3e8]"
+        >
+          <Icon name="camera" className="size-4" />
+          Get a quote
+        </Link>
+        <a
+          href="/knowledge-base"
+          className="flex items-center justify-center gap-2 rounded bg-[#c2f25b] py-3 text-[#14220c]"
+        >
+          <Icon name="chat" className="size-4" />
+          Knowledge
+        </a>
+      </div>
     </>
   )
 }

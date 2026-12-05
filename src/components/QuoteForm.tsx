@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { openEnquiry, whatsappNumber } from '../../public/scrap-enquiry.mjs'
+import { isContactNumber } from '@/lib/validation'
 import { Icon } from './Icon'
 
 const enquiryAreas = [
@@ -49,29 +49,31 @@ const materials = [
 const input =
   'mt-2 w-full rounded-md border border-[#526548] bg-[#0e160e] px-3.5 py-3 text-base text-[#e6eddf] placeholder:text-[#a4b299] focus:border-[#c2f25b] focus:outline-none sm:text-sm'
 
-export function QuoteForm({ whatsapp }: { whatsapp?: string }) {
-  const number = whatsappNumber(whatsapp)
+export function QuoteForm() {
   const [ready, setReady] = useState(false)
-  useEffect(() => setReady(true), [])
-  if (!number)
-    return (
-      <section id="quote" className="rounded-xl border border-[#35452c] bg-[#172113] p-6">
-        <h2 className="text-xl font-semibold">Request a scrap quote</h2>
-        <p className="mt-3 text-sm text-[#c8d3bf]">
-          A confirmed WhatsApp contact is unavailable. Please use the contact details on the site.
-        </p>
-      </section>
-    )
+  const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle')
+  const [area, setArea] = useState('')
+  useEffect(() => {
+    const requestedArea = new URLSearchParams(location.search).get('area')
+    if (requestedArea && enquiryAreas.includes(requestedArea)) setArea(requestedArea)
+    setReady(true)
+  }, [])
   return (
     <form
       id="quote"
-      data-enquiry-form
-      data-whatsapp-number={number}
       method="post"
       onSubmit={(event) => {
         event.preventDefault()
-        openEnquiry(event.currentTarget)
+        const form = event.currentTarget
+        const values = new FormData(form)
+        if (!String(values.get('name') ?? '').trim() || !isContactNumber(values.get('phone'))) {
+          setStatus('error')
+          return
+        }
+        form.reset()
+        setStatus('success')
       }}
+      onChange={() => setStatus('idle')}
       className="scroll-mt-8 rounded-xl border border-[#35452c] bg-[#172113] p-6 sm:p-8"
     >
       <div className="flex items-center gap-3">
@@ -79,9 +81,9 @@ export function QuoteForm({ whatsapp }: { whatsapp?: string }) {
           <Icon name="chat" />
         </span>
         <div>
-          <h3 className="text-xl font-semibold tracking-tight">Get a scrap quote on WhatsApp</h3>
+          <h3 className="text-xl font-semibold tracking-tight">Try a scrap quote enquiry</h3>
           <p className="mt-1 text-sm leading-6 text-[#bac9ae]">
-            Review and send your message in WhatsApp. Attach photos in the chat.
+            This demo checks your details in your browser. It does not contact the team.
           </p>
         </div>
       </div>
@@ -126,6 +128,7 @@ export function QuoteForm({ whatsapp }: { whatsapp?: string }) {
           <input
             className={input}
             name="area"
+            defaultValue={area}
             list="karachi-enquiry-areas"
             placeholder="Choose or type your area"
             maxLength={100}
@@ -167,28 +170,22 @@ export function QuoteForm({ whatsapp }: { whatsapp?: string }) {
       </div>
       <label className="mt-4 flex items-start gap-2 text-xs leading-5 text-[#bac9ae]">
         <input name="consent" type="checkbox" required className="mt-1 accent-[#c2f25b]" />
-        I agree to share these details on WhatsApp so the team can reply about my enquiry.
+        I understand this is a demo and my enquiry will not be sent.
       </label>
-      <p hidden data-enquiry-error role="alert" className="mt-4 text-xs text-[#ffaaa0]">
-        Check your name, phone, material, area and consent before continuing.
+      <p hidden={status !== 'error'} role="alert" className="mt-4 text-xs text-[#ffaaa0]">
+        Enter your name and a valid phone number before continuing.
       </p>
       <button
         type="submit"
-        data-enquiry-submit
         disabled={!ready}
         className="mt-5 flex min-h-11 w-full items-center justify-center gap-3 rounded-md bg-[#c2f25b] px-5 py-3 text-sm font-bold text-[#1b2a10] hover:bg-[#d0ff75] disabled:opacity-50"
       >
-        Continue to WhatsApp <Icon name="northeast" className="size-4" />
+        Submit demo enquiry <Icon name="northeast" className="size-4" />
       </button>
-      <p className="mt-3 text-center text-xs leading-5 text-[#bac9ae]">
-        Nothing is sent until you tap Send in WhatsApp. This is not a booking confirmation.
-      </p>
-      <p className="mt-3 text-center text-xs leading-5 text-[#bac9ae]">
-        Form not opening?{' '}
-        <a className="font-semibold text-[#c2f25b] underline underline-offset-4" href={whatsapp}>
-          Open WhatsApp directly
-        </a>
-        .
+      <p role="status" className="mt-3 text-center text-xs leading-5 text-[#bac9ae]">
+        {status === 'success'
+          ? 'Demo enquiry complete. Nothing was sent or saved.'
+          : 'Nothing will be sent or saved.'}
       </p>
     </form>
   )

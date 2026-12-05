@@ -58,13 +58,13 @@ const services = [
 ]
 
 const stack = [
-  ['Next.js & React', 'Page routing, responsive interfaces and server-rendered content.'],
+  ['Next.js & React', 'Page routing, responsive interfaces and statically generated pages.'],
   ['TypeScript', 'Typed components, content models and application boundaries.'],
   [
     'Tailwind CSS',
     'The responsive green, white and black visual system used throughout Scrap Center.',
   ],
-  ['Payload CMS', 'Editable service pages, media, rate entries and private enquiry management.'],
+  ['Local content', 'Static page data, guide articles, and browser-only demo interactions.'],
 ]
 
 export default function DeveloperPage() {

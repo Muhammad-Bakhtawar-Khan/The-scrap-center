@@ -1,0 +1,62 @@
+{
+  "business": {
+    "name": "Farooq & Sons Scrap Center",
+    "tagline": "Apka Scrap. Hamare Kaam.",
+    "address": "Lasbella, Garden East, Karachi"
+  },
+  "rates": [
+    {
+      "id": "iron",
+      "name": "Iron / steel",
+      "localName": "Loha",
+      "grade": "Mixed ferrous",
+      "conditions": "Separate heavy pieces from sheet metal."
+    },
+    {
+      "id": "copper",
+      "name": "Copper / cable",
+      "localName": "Tamba",
+      "grade": "Sorted by grade",
+      "conditions": "Keep bare copper and insulated cable apart."
+    },
+    {
+      "id": "aluminium",
+      "name": "Aluminium",
+      "grade": "Mixed aluminium",
+      "conditions": "Separate cast and extruded pieces."
+    },
+    {
+      "id": "paper",
+      "name": "Paper / cardboard",
+      "localName": "Raddi",
+      "grade": "Dry stock",
+      "conditions": "Keep it clean and dry."
+    }
+  ],
+  "pages": {
+    "about": {
+      "title": "About Farooq Scrap Center",
+      "description": "A Karachi scrap-selling resource for households, shops and industrial sellers."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Try the scrap enquiry form. This demonstration does not send or save your details."
+    },
+    "scrap-rates": {
+      "title": "Scrap rates",
+      "description": "Example material grades and inspection notes. No live prices are displayed."
+    },
+    "reviews": {
+      "title": "Reviews",
+      "description": "This demo does not include customer reviews."
+    },
+    "images": {
+      "title": "Scrap image gallery",
+      "description": "Browse sample material illustrations, not photographs of completed jobs."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "The demo form validates your entries in your browser without sending or saving them."
+    }
+  }
+}

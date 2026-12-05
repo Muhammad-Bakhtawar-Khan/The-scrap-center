@@ -1,7 +1,7 @@
 {
   "installOn": [
     "package.json",
-    "pnpm-workspace.yaml"
+    "pnpm-lock.yaml"
   ],
   "restartOn": [
     "next.config.ts"
