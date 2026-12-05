@@ -76,7 +76,7 @@ export async function Header() {
             </span>
           </span>
           <Link href="/contact#quote" className="flex items-center gap-2 text-[#c2f25b]">
-            Try a demo estimate
+            Request an estimate
             <Icon name="arrow" className="size-3" />
           </Link>
         </div>

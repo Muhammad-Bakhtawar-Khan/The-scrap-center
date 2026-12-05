@@ -6,7 +6,7 @@ import { siteURL } from '@/lib/site-content'
 
 const title = 'Farooq & Sons Scrap Center | Scrap Buying & Collection in Karachi'
 const description =
-  'Explore scrap materials, learn how selling works, and try the demo scrap enquiry form.'
+  'Explore scrap materials, learn how selling works, and send a scrap enquiry.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL()),

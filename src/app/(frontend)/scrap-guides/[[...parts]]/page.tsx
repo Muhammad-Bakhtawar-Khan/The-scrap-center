@@ -292,7 +292,7 @@ async function ArticleBody({ article, topic }: { article: Article; topic: Topic 
             href={contact.quote}
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#c2f25b] px-4 py-2 text-sm font-bold text-[#182610] hover:bg-[#d6fc89]"
           >
-            Try the quote demo
+            Request a quote
             <Icon name="northeast" className="size-4" />
           </a>
         </section>

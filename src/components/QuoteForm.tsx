@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { supabase } from '@/lib/supabase-browser'
 import { isContactNumber } from '@/lib/validation'
 import { Icon } from './Icon'
 
@@ -51,7 +52,7 @@ const input =
 
 export function QuoteForm() {
   const [ready, setReady] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle')
+  const [status, setStatus] = useState<'idle' | 'error' | 'success' | 'sending' | 'failed'>('idle')
   const [area, setArea] = useState('')
   useEffect(() => {
     const requestedArea = new URLSearchParams(location.search).get('area')
@@ -62,7 +63,7 @@ export function QuoteForm() {
     <form
       id="quote"
       method="post"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault()
         const form = event.currentTarget
         const values = new FormData(form)
@@ -70,10 +71,28 @@ export function QuoteForm() {
           setStatus('error')
           return
         }
+        if (status === 'sending') return
+        setStatus('sending')
+        const { error } = await supabase.rpc('submit_enquiry', {
+          p_name: values.get('name'),
+          p_phone: values.get('phone'),
+          p_material: values.get('material'),
+          p_area: values.get('area'),
+          p_quantity: values.get('quantity'),
+          p_message: values.get('message'),
+          p_kind: values.get('kind'),
+          p_consent: values.get('consent') === 'on',
+        })
+        if (error) {
+          setStatus('failed')
+          return
+        }
         form.reset()
         setStatus('success')
       }}
-      onChange={() => setStatus('idle')}
+      onChange={() => {
+        if (status !== 'sending') setStatus('idle')
+      }}
       className="scroll-mt-8 rounded-xl border border-[#35452c] bg-[#172113] p-6 sm:p-8"
     >
       <div className="flex items-center gap-3">
@@ -81,9 +100,9 @@ export function QuoteForm() {
           <Icon name="chat" />
         </span>
         <div>
-          <h3 className="text-xl font-semibold tracking-tight">Try a scrap quote enquiry</h3>
+          <h3 className="text-xl font-semibold tracking-tight">Request a scrap quote</h3>
           <p className="mt-1 text-sm leading-6 text-[#bac9ae]">
-            This demo checks your details in your browser. It does not contact the team.
+            Send your enquiry to the scrap center team. This does not book a collection.
           </p>
         </div>
       </div>
@@ -170,22 +189,25 @@ export function QuoteForm() {
       </div>
       <label className="mt-4 flex items-start gap-2 text-xs leading-5 text-[#bac9ae]">
         <input name="consent" type="checkbox" required className="mt-1 accent-[#c2f25b]" />
-        I understand this is a demo and my enquiry will not be sent.
+        I agree to share these details with staff so they can respond to my enquiry.
       </label>
       <p hidden={status !== 'error'} role="alert" className="mt-4 text-xs text-[#ffaaa0]">
         Enter your name and a valid phone number before continuing.
       </p>
       <button
         type="submit"
-        disabled={!ready}
+        disabled={!ready || status === 'sending'}
         className="mt-5 flex min-h-11 w-full items-center justify-center gap-3 rounded-md bg-[#c2f25b] px-5 py-3 text-sm font-bold text-[#1b2a10] hover:bg-[#d0ff75] disabled:opacity-50"
       >
-        Submit demo enquiry <Icon name="northeast" className="size-4" />
+        {status === 'sending' ? 'Sending…' : 'Submit enquiry'}{' '}
+        <Icon name="northeast" className="size-4" />
       </button>
       <p role="status" className="mt-3 text-center text-xs leading-5 text-[#bac9ae]">
         {status === 'success'
-          ? 'Demo enquiry complete. Nothing was sent or saved.'
-          : 'Nothing will be sent or saved.'}
+          ? 'Enquiry received. This is not a booking confirmation.'
+          : status === 'failed'
+            ? 'Could not submit the enquiry. Please try again.'
+            : 'Staff will use your details to respond to this enquiry.'}
       </p>
     </form>
   )

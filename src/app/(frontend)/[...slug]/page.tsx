@@ -190,7 +190,7 @@ export default async function ContentPage({ params }: Props) {
                     className="inline-flex items-center gap-3 rounded-md bg-[#c2f25b] px-5 py-3.5 text-[11px] font-bold text-[#1b2c0e]"
                   >
                     <Icon name="chat" className="size-4" />
-                    Try the quote demo
+                    Request a quote
                     <Icon name="northeast" className="ml-2 size-3" />
                   </a>
                   <a
@@ -290,7 +290,7 @@ export default async function ContentPage({ params }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Try the demo form
+                    Go to the enquiry form
                     <Icon name="northeast" className="size-4" />
                   </a>
                 </div>
@@ -348,7 +348,7 @@ export default async function ContentPage({ params }: Props) {
             {slug === 'privacy' && (
               <p className="rounded-lg border border-[#394e2e] bg-[#172314] p-4 text-sm leading-7 text-[#c8d6bd]">
                 <strong>Current enquiry process:</strong> The demo form checks your details on your
-                device. It does not send, save or upload anything.
+                device. It does not accept file uploads.
               </p>
             )}
             {(page.sections ?? []).map((section) => (
@@ -541,7 +541,7 @@ export default async function ContentPage({ params }: Props) {
                   href={contact.quote}
                   className="mt-5 flex items-center justify-between rounded bg-[#c2f25b] px-4 py-3 text-[11px] font-bold text-[#20350d]"
                 >
-                  Try a demo enquiry
+                  Send an enquiry
                   <Icon name="northeast" className="size-4" />
                 </a>
                 <a
@@ -615,7 +615,7 @@ export default async function ContentPage({ params }: Props) {
                 className="inline-flex items-center justify-center gap-3 rounded bg-[#c2f25b] px-5 py-3.5 text-xs font-bold text-[#20340e]"
               >
                 <Icon name="chat" className="size-4" />
-                Explore the quote demo
+                Request a quote
               </a>
               <Link href="/contact#quote" className="text-center text-[10px] text-[#b4d399]">
                 Or request a pickup enquiry

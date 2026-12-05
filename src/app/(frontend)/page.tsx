@@ -371,8 +371,8 @@ export default async function HomePage() {
                 ],
                 [
                   'shield',
-                  'No uploads in the demo',
-                  'This form does not upload photographs or send any personal details.',
+                  'No public uploads',
+                  'Share only the details staff need to respond. The public form does not accept photographs.',
                 ],
                 [
                   'clock',
@@ -518,7 +518,7 @@ export default async function HomePage() {
             className="inline-flex w-fit shrink-0 items-center gap-3 rounded-md bg-[#192a10] px-6 py-4 text-xs font-semibold text-[#d8f1c0]"
           >
             <Icon name="chat" className="size-4" />
-            Try the quote demo
+            Request a quote
             <Icon name="northeast" className="ml-3 size-4" />
           </a>
         </div>
