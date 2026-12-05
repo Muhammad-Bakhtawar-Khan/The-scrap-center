@@ -1,5 +1,5 @@
 {
-  "description": "Explore scrap buying and collection services in Karachi, check accepted materials, and request a quote by sharing photos, quantity, and location.",
+  "description": "An imported project setup workspace that prepares and verifies deployment and preview configurations for teams launching web applications.",
   "robots": {
     "index": false
   },
